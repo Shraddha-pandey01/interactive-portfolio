@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Base Layer Styling */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-bg-base text-text-primary font-body;
+    overflow-x: hidden;
+  }
+
+  /* Custom Focus Ring styling */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-cyan-primary ring-offset-2 ring-offset-bg-base;
+  }
+}
+
+/* Vector SVG Noise Overlay for Analog Warmth */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Print Stylesheet for Resume Export */
+@media print {
+  /* Hide elements that shouldn't appear on a resume */
+  nav, 
+  footer, 
+  button, 
+  .noise-overlay, 
+  canvas, 
+  .fixed,
+  #exploring,
+  #certifications,
+  input, 
+  textarea, 
+  form,
+  .inline-flex {
+    display: none !important;
+  }
+
+  /* Reset layout structure */
+  html, body {
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    font-family: system-ui, -apple-system, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    padding: 0.5in !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  /* Ensure text colors are high contrast */
+  h1, h2, h3, h4, strong {
+    color: #000000 !important;
+  }
+
+  p, span, li, a {
+    color: #333333 !important;
+  }
+
+  /* Specific section page rules */
+  section {
+    page-break-inside: avoid !important;
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+    border: none !important;
+  }
+
+  #home {
+    min-height: auto !important;
+    padding-top: 0 !important;
+    padding-bottom: 20px !important;
+    display: block !important;
+  }
+
+  /* Re-layout grid elements for sequential sheet print */
+  .grid {
+    display: block !important;
+  }
+
+  /* Remove 3D transform cards and boxes */
+  .rounded-2xl, .rounded-xl {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  /* Custom header formatting */
+  h1 {
+    font-size: 24pt !important;
+    margin-bottom: 5px !important;
+  }
+
+  h2 {
+    font-size: 16pt !important;
+    border-bottom: 1px solid #ddd !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 10px !important;
+    background: transparent !important;
+    color: #000000 !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+  }
+
+  /* Layout tweaks for printed bio */
+  #about .grid, #skills .grid, #projects .grid {
+    margin-top: 5px !important;
+  }
+
+  /* Format chips as inline text elements */
+  .flex-wrap {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  #skills span, #skills div {
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 9pt !important;
+    color: #444444 !important;
+  }
+
+  #skills span::after {
+    content: ", " !important;
+  }
+
+  #skills span:last-child::after {
+    content: "" !important;
+  }
+
+  /* Hide custom SVG visual illustrations in prints */
+  svg {
+    display: none !important;
+  }
+
+  /* Format projects lists */
+  #projects h3 {
+    font-size: 12pt !important;
+    margin-top: 10px !important;
+    margin-bottom: 2px !important;
+  }
+
+  #projects ul {
+    margin-left: 15px !important;
+    list-style-type: disc !important;
+  }
+
+  #projects li {
+    display: list-item !important;
+    padding-left: 0 !important;
+  }
+
+  #projects li span {
+    display: inline !important;
+  }
+
+  #projects .flex-wrap span {
+    font-size: 8pt !important;
+    border: 1px solid #ccc !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+  }
+
+  /* Contact and header links row */
+  .social-print-info {
+    display: block !important;
+    font-size: 9pt !important;
+    color: #555555 !important;
+    margin-bottom: 15px !important;
+  }
+}
+
+/* Custom animations for the orbital timeline */
+@keyframes pulse-orbital {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes ping-orbital {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-orbital {
+  animation: pulse-orbital 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-ping-orbital {
+  animation: ping-orbital 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Custom gradients */
+.bg-gradient-orbital {
+  background: linear-gradient(to bottom right, #6366f1, #3b82f6, #14b8a6);
+}
+
+/* Custom shadows */
+.shadow-orbital {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
